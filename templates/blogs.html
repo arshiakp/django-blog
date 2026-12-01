@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    
+<!-- Page Content-->
+ <div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <!--Post content-->
+            <article>
+                {% if category %}
+                <header class="mb-4">
+                    <h1 class="fw-bolder mb-1">{{ category.category_name }}</h1>
+                </header>
+                {% for post in posts %}
+                <section class="mb-5">
+                    <header class="mb-3">
+                        <h2 class="fw-bolder mb-1"><a class="text-dark" href="{% url 'blogs' post.slug %}">{{ post.title }}</a></h2>
+                        <div class="text-muted fst-italic mb-2">Posted on {{ post.created_at }} by {{ post.author }}</div>
+                        <a class="badge bg-warning text-decoration-none link-light" href="#!">{{ post.category }}</a>
+                    </header>
+                    {% if post.feature_image %}
+                    <figure class="mb-4"><img class="img-fluid rounded" src="{{ post.feature_image.url }}" alt="{{ post.title }}" /></figure>
+                    {% endif %}
+                    <p class="fs-5 mb-4">{{ post.short_description }}</p>
+                </section>
+                {% empty %}
+                <p>No published posts in this category yet.</p>
+                {% endfor %}
+                {% else %}
+                <!--Post Header-->
+                <header class="mb-4">
+                    <!--Post Title-->
+                    <h1 class="fw-bolder mb-1">{{ single_blog.title }}</h1>
+                    <!--Post Meta content-->
+                    <div class="text-muted fst-italic mb-2">Posted on {{ single_blog.created_at }} by {{ single_blog.author }}</div>
+                    <!--Post Category-->
+                    <a class="badge bg-warning text-decoration-none link-light" href="#!">{{ single_blog.category }}</a>
+                </header>
+                <!--Preview image figure-->
+                {% if single_blog.feature_image %}
+                <figure class="mb-4"><img class="img-fluid rounded" src="{{ single_blog.feature_image.url }}" alt="{{ single_blog.title }}" /></figure>
+                {% endif %}
+                <!--Post Content-->
+                <section class="mb-5">
+                    <p class="fs-5 mb-4">{{ single_blog.short_description }}</p>
+                    <p class="fs-5 mb-4">{{ single_blog.blog_body }}</p>
+                </section>
+                {% endif %}
+            </article>
+        </div>
+        <!--Side widgets-->
+        <div class="col-lg-4">
+           
+            <!---Categories widget-->
+            <div class="card mb-4 p-3">
+                <h4 class="font italic">Categories</h4>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <ul class="list-unstyled mb-0">
+                                {% for cat in categories %}
+                                <li><a href="{% url 'posts_by_category' cat.id %}">{{ cat.category_name }}</a></li>
+                                {% endfor %}
+                            </ul>
+                        </div>      
+                    </div>
+                </div>
+            </div>
+            <!--Side widget-->
+            {% if social_links %}
+            <div class="card mb-4 p-3">
+                <h4 class="font-italic">Follow Us</h4>
+                <ol class="list-unstyled">
+                    {% for link in social_links %}
+                    <li><a href="{{ link.link }}" target="_blank">{{ link.platform }}</a></li>
+                    {% endfor %}
+                </ol>
+            </div>
+            {% endif %}
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
